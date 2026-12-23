@@ -1,0 +1,161 @@
+/* ============================================================
+ * variables.css —— 设计体系变量与基础重置
+ * 《主动脉夹层科普与预警平台》—— 「循证临床简报」编辑风格
+ *
+ * 全站沿用课程指定的基础色板（--color-*），并补充墨蓝、
+ * 分隔线、圆角、等宽字体等编辑排版变量。所有组件样式只通过
+ * var(...) 引用，2027 年升级《心血管危重症循证科普网》时
+ * 只需扩展变量与少量模块。
+ * ============================================================ */
+
+:root {
+  /* ---------- 规范色板 ---------- */
+  --color-primary: #0F4C81;        /* 权威医疗蓝 */
+  --color-primary-light: #E8F1F8;  /* 浅蓝辅助 */
+  --color-alert: #D9383A;          /* 动脉急救红 */
+  --color-alert-bg: #FDF2F2;       /* 浅红背景 */
+  --color-bg: #F4F7FA;             /* 页面底色 */
+  --color-surface: #FFFFFF;        /* 卡片背景 */
+  --color-text: #1E293B;           /* 正文色 */
+  --color-text-muted: #64748B;     /* 次要文字 */
+
+  /* ---------- 编辑排版补充色 ---------- */
+  --ink-900: #0A2438;              /* 墨蓝：大标题、深色区块 */
+  --ink-800: #0D3350;
+  --ink-700: #16324B;
+  --ink-500: #465C72;              /* 次级正文 */
+  --line: #D8E4EF;                 /* 常规分隔线 */
+  --line-strong: #B6CEE0;          /* 强调分隔线 */
+  --tint: #F2F7FB;                 /* 浅蓝面板底 */
+  --ok: #0E7C66;                   /* 循证 / 安全提示 */
+  --ok-bg: #EAF5F1;
+  --warn: #9A5B0B;                 /* 提醒 */
+  --warn-bg: #FEF4E4;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* ---------- 字号阶梯 ---------- */
+  --fs-xs: 0.76rem;
+  --fs-sm: 0.86rem;
+  --fs-base: 1rem;
+  --fs-md: 1.12rem;
+  --fs-lg: 1.35rem;
+  --fs-xl: 1.72rem;
+  --fs-2xl: 2.2rem;
+  --fs-hero: clamp(2.25rem, 4.8vw, 3.65rem);
+
+  /* ---------- 圆角（编辑风格：小而利落） ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --pill: 999px;
+
+  /* ---------- 阴影（克制） ---------- */
+  --shadow-xs: 0 1px 2px rgba(10, 36, 56, 0.05);
+  --shadow-sm: 0 2px 10px rgba(10, 36, 56, 0.07);
+  --shadow-md: 0 12px 28px rgba(10, 36, 56, 0.12);
+  --shadow-red: 0 10px 26px rgba(217, 56, 58, 0.26);
+
+  /* ---------- 布局 ---------- */
+  --wrap: 1200px;
+  --gutter: 24px;
+  --header-h: 70px;
+
+  /* ---------- 动效 ---------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 0.18s;
+  --t-mid: 0.32s;
+}
+
+/* ============ 基础重置 ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow-x: hidden;
+  animation: pageIn 0.4s ease both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+ul, ol { list-style: none; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink-900);
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-md); }
+
+p { line-height: 1.75; }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

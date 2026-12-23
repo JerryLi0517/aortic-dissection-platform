@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="主动脉夹层权威文献库：8 篇 2020 年后来自 Mayo Clinic、Cleveland Clinic、ESC 指南、Nature Reviews Cardiology 等机构的循证文献，支持实时搜索与来源筛选。">
+  <title>权威文献库 · 主动脉夹层科普与预警平台</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="references">
+  <div id="siteTop"></div>
+
+  <main class="page">
+    <section class="chapter">
+      <div class="container">
+        <div class="chapter-meta">
+          <b>CHAPTER 04</b><span class="slash">/</span>
+          <a href="index.html">首页</a><span class="slash">/</span>
+          <span>权威文献库</span>
+        </div>
+        <div class="chapter-row">
+          <div>
+            <h1>权威文献库</h1>
+            <p class="chapter-lead">本站科普内容以循证医学为依据。以下精选 8 篇 2020 年后来自顶级医疗中心与国际权威期刊的文献与指南，均附中文核心摘要与原文外链。</p>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">04</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" aria-labelledby="archiveTitle">
+        <div class="sec-head">
+          <span class="sec-idx">01</span>
+          <div>
+            <h2 id="archiveTitle">文献档案检索</h2>
+            <p>支持按标题、机构、作者、年份、摘要等关键词实时搜索，并可按来源分类筛选。</p>
+          </div>
+        </div>
+
+        <div class="archive-grid">
+          <!-- 左侧：检索与筛选（桌面端吸顶，平板及以下自动置顶） -->
+          <aside class="archive-side" aria-label="文献检索与筛选">
+            <div class="side-box">
+              <p class="side-title">关键词搜索</p>
+              <div class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="search" id="paperSearch" placeholder="如 Mayo、ESC、TEVAR、2024…"
+                       aria-label="搜索文献关键词" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="side-box">
+              <p class="side-title">来源筛选</p>
+              <div class="side-opts" role="group" aria-label="文献来源分类筛选">
+                <button type="button" class="side-opt is-active" data-kind="all" aria-pressed="true">
+                  <span>全部</span><b>8</b>
+                </button>
+                <button type="button" class="side-opt" data-kind="center" aria-pressed="false">
+                  <span>顶级医疗中心</span><b>5</b>
+                </button>
+                <button type="button" class="side-opt" data-kind="journal" aria-pressed="false">
+                  <span>国际权威期刊</span><b>3</b>
+                </button>
+              </div>
+            </div>
+
+            <p class="side-count">当前显示 <b id="paperCount">8</b> / 8 篇</p>
+          </aside>
+
+          <!-- 右侧：文献档案列表（由 js/main.js 依据 data.js 的 PAPERS 渲染） -->
+          <div>
+            <div class="cite-list" id="paperList"></div>
+            <p class="empty-state" id="paperEmpty" hidden>没有找到符合条件的文献，请尝试更换关键词或筛选分类。</p>
+            <p class="chart-note" style="margin-top:14px">
+              说明：外链均指向文献发布机构或期刊的官方页面，点击后在新窗口打开；摘要为本站整理的中文科普转述，具体结论请以原文为准。
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteBottom"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

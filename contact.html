@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="主动脉健康风险自测工具与科普反馈留言墙：8 道评估题即时给出分层提示，留言表单带完整校验并在本机保存展示。">
+  <title>风险自测与反馈 · 主动脉夹层科普与预警平台</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="contact">
+  <div id="siteTop"></div>
+
+  <main class="page">
+    <section class="chapter">
+      <div class="container">
+        <div class="chapter-meta">
+          <b>CHAPTER 05</b><span class="slash">/</span>
+          <a href="index.html">首页</a><span class="slash">/</span>
+          <span>风险自测与反馈</span>
+        </div>
+        <div class="chapter-row">
+          <div>
+            <h1>风险自测与反馈</h1>
+            <p class="chapter-lead">用 8 道题快速评估您与家人的主动脉健康风险，也欢迎对本站科普内容提出疑问、纠错与建议。</p>
+          </div>
+          <span class="chapter-ghost" aria-hidden="true">05</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- ==================== 01 · 主动脉健康风险自测 ==================== -->
+      <section class="section" aria-labelledby="quizTitle">
+        <div class="sec-head">
+          <span class="sec-idx">01</span>
+          <div>
+            <h2 id="quizTitle">主动脉健康风险自测</h2>
+            <p>请根据您本人（或家人）的实际情况逐题选择，点击「生成评估提示」后将给出分层结果。本工具仅作健康科普提示，不能替代专业医疗诊断。</p>
+          </div>
+        </div>
+
+        <div class="quiz-grid">
+          <!-- 题目由 js/main.js 依据 js/data.js 中的 RISK_QUESTIONS 动态生成 -->
+          <form id="quizForm" class="quiz-form" novalidate>
+            <div id="quizList"></div>
+          </form>
+
+          <aside class="quiz-side" aria-label="评估结果面板">
+            <h3>评估结果</h3>
+            <p class="side-hint">完成左侧 8 道题目后，点击下方按钮生成分层评估提示。评估结果会实时显示在这里。</p>
+            <button type="button" class="btn btn-red btn-block" id="quizBtn">生成评估提示</button>
+            <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== 02 · 科普反馈与留言 ==================== -->
+      <section class="section" aria-labelledby="feedbackTitle">
+        <div class="sec-head">
+          <span class="sec-idx">02</span>
+          <div>
+            <h2 id="feedbackTitle">科普反馈与留言</h2>
+            <p>对本站内容有疑问、纠错或建议，欢迎留言。提交后留言将保存在本机浏览器，并展示在下方留言墙中。</p>
+          </div>
+        </div>
+
+        <form class="fb-form" id="feedbackForm" novalidate>
+          <div class="fb-grid">
+            <div class="field">
+              <label for="fbName">姓名<i aria-hidden="true">*</i></label>
+              <input type="text" id="fbName" name="name" maxlength="30"
+                     placeholder="请输入您的姓名（至少 2 个字）" autocomplete="name" required>
+              <p class="field-err">请输入至少 2 个字的姓名。</p>
+            </div>
+
+            <div class="field">
+              <label for="fbEmail">邮箱<i aria-hidden="true">*</i></label>
+              <input type="email" id="fbEmail" name="email"
+                     placeholder="如 name@example.com" autocomplete="email" required>
+              <p class="field-err">邮箱格式不正确，请检查后重试（如 name@example.com）。</p>
+            </div>
+
+            <div class="field is-wide">
+              <label for="fbType">反馈类型<i aria-hidden="true">*</i></label>
+              <select id="fbType" name="type" required>
+                <option value="">请选择反馈类型</option>
+                <option value="内容建议">内容建议</option>
+                <option value="内容纠错">内容纠错</option>
+                <option value="疑问咨询">疑问咨询</option>
+                <option value="其他反馈">其他反馈</option>
+              </select>
+              <p class="field-err">请选择反馈类型。</p>
+            </div>
+
+            <div class="field is-wide">
+              <label for="fbContent">留言内容<i aria-hidden="true">*</i></label>
+              <textarea id="fbContent" name="content" maxlength="300"
+                        placeholder="请输入留言内容（5–300 字）" required></textarea>
+              <p class="field-err">留言内容需为 5–300 字。</p>
+              <p class="char-count" id="charCount">0 / 300 字</p>
+            </div>
+          </div>
+          <div class="fb-actions">
+            <button type="submit" class="btn btn-navy">提交留言</button>
+          </div>
+        </form>
+
+        <!-- 留言墙：由 js/main.js 从 localStorage 渲染 -->
+        <div class="wall-head">
+          <h3>留言墙</h3>
+          <span>LOCAL ONLY · 仅保存在本机浏览器</span>
+        </div>
+        <div class="wall-grid" id="wallList">
+          <p class="wall-empty">暂无留言，欢迎留下您的科普反馈。</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="siteBottom"></div>
+
+  <!-- 提交成功确认弹窗 -->
+  <div class="modal-mask" id="thankModal" role="dialog" aria-modal="true" aria-labelledby="thankTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">✓</div>
+      <h3 id="thankTitle">提交成功</h3>
+      <p>感谢您的反馈！留言已保存并展示在页面下方的留言墙中，我们会认真阅读每一条建议。</p>
+      <button type="button" class="btn btn-navy" id="modalClose">好的</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
